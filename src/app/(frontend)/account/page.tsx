@@ -4,6 +4,7 @@ import { COUNTRIES } from '@/lib/countries'
 import { formatMoney } from '@/lib/orderStatus'
 import { getPayloadClient, hasShippingAddress, requireCustomer } from '@/lib/payload'
 import { updateDetailsAction } from '../actions'
+import { TrackEvent } from '../components/Analytics'
 import { ActionForm } from '../components/Forms'
 import { StatusBadge } from '../components/OrderSummary'
 import { privatePage } from '@/lib/seo'
@@ -32,7 +33,12 @@ export default async function AccountPage({
   return (
     <section className="container section account">
       <h1>Hello, {customer.firstName}</h1>
-      {welcome && <p className="alert alert-success">Your account has been created.</p>}
+      {welcome && (
+        <>
+          <TrackEvent name="sign_up" once={`signup-${customer.id}`} params={{ method: 'email' }} />
+          <p className="alert alert-success">Your account has been created.</p>
+        </>
+      )}
       {next && !hasShippingAddress(customer) && (
         <p className="alert alert-info">
           Please add your delivery address to continue to checkout.

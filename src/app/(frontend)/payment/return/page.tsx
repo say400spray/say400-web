@@ -6,6 +6,7 @@ import { timingSafeEqual } from 'crypto'
 import { getCurrentCustomer, getPayloadClient } from '@/lib/payload'
 import { syncOrderPayments } from '@/lib/payments'
 import { payOrderAction } from '../../actions'
+import { TrackEvent } from '../../components/Analytics'
 import { ActionForm } from '../../components/Forms'
 import { OrderSummary } from '../../components/OrderSummary'
 import { SessionBounce } from './SessionBounce'
@@ -76,6 +77,25 @@ export default async function PaymentReturnPage({
 
   return (
     <section className="container section narrow">
+      {paid && (
+        <TrackEvent
+          name="purchase"
+          once={`order-${order.orderNumber}`}
+          params={{
+            transaction_id: order.orderNumber,
+            currency: order.currency ?? 'GBP',
+            value: order.total,
+            shipping: order.shippingFee,
+            items: order.items.map((item) => ({
+              item_id: item.name,
+              item_name: item.name,
+              item_variant: item.variant ?? undefined,
+              price: item.unitPrice,
+              quantity: item.quantity,
+            })),
+          }}
+        />
+      )}
       {paid && (
         <div className="result result-success">
           <h1>Payment successful</h1>

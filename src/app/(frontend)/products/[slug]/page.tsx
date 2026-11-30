@@ -14,6 +14,7 @@ import { jsonLd } from '@/lib/seo'
 import { FaqList } from '../../components/FaqList'
 import { ProductImage } from '../../components/ProductImage'
 import { QuantityBuy } from '../../components/QuantityBuy'
+import { TrackEvent } from '../../components/Analytics'
 import { StickyBuy } from '../../components/StickyBuy'
 import {
   ProductGallery,
@@ -119,6 +120,10 @@ export default async function ProductPage({
 
   return (
     <>
+      <TrackEvent
+        name="view_item"
+        params={{ items: [{ item_id: product.slug, item_name: product.name }] }}
+      />
       <script
         dangerouslySetInnerHTML={jsonLd([
           productJsonLd(product, { average: avgRating, count: ratingCount }),

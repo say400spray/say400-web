@@ -5,6 +5,7 @@ import { getCurrentCustomer, getPayloadClient, hasShippingAddress } from '@/lib/
 import { getSampleCampaign } from '@/lib/samples'
 import { pageMeta } from '@/lib/seo'
 import { requestSampleAction, sampleReviewAction } from '../actions'
+import { TrackEvent } from '../components/Analytics'
 import { ActionForm } from '../components/Forms'
 import { SAMPLE_STEP_ICONS } from '../components/StepIcons'
 
@@ -150,7 +151,16 @@ export default async function FreeSamplePage({
         {request ? (
           request.status === 'requested' ? (
             <>
-              {requested && <p className="alert alert-success">Thank you, your request is in.</p>}
+              {requested && (
+                <>
+                  <TrackEvent
+                    name="generate_lead"
+                    once={`sample-${request.id}`}
+                    params={{ lead_source: 'free_sample' }}
+                  />
+                  <p className="alert alert-success">Thank you, your request is in.</p>
+                </>
+              )}
               <h2>Your sample is reserved</h2>
               <p className="muted">
                 We will post it to {request.shippingAddress.line1}, {request.shippingAddress.city}{' '}

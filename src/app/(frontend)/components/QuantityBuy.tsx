@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { track } from '@/lib/analytics'
 import { useVariant } from './Variants'
 
 const MAX_QUANTITY = 10
@@ -14,7 +15,24 @@ export function QuantityBuy({ slug, id }: { slug: string; id?: string }) {
   const size = state?.size
 
   return (
-    <form action="/checkout" className="buy" id={id} method="get">
+    <form
+      action="/checkout"
+      className="buy"
+      id={id}
+      method="get"
+      onSubmit={() =>
+        track('add_to_cart', {
+          items: [
+            {
+              item_id: slug,
+              item_name: variant?.name ?? slug,
+              item_variant: [variant?.name, size?.label].filter(Boolean).join(', ') || undefined,
+              quantity: qty,
+            },
+          ],
+        })
+      }
+    >
       <input name="product" type="hidden" value={slug} />
       {variant && <input name="variant" type="hidden" value={variant.id} />}
       {size && <input name="size" type="hidden" value={size.id} />}

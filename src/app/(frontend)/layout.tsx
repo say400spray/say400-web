@@ -13,6 +13,7 @@ import { AGE_COVER_SCRIPT } from '@/lib/ageCheck'
 import { logoutAction } from './actions'
 import { AgeGate } from './components/AgeGate'
 import { AmbientLight } from './components/AmbientLight'
+import { Analytics } from './components/Analytics'
 import { Announcement } from './components/Announcement'
 import { NavHistory } from './components/BackLink'
 import { CookieConsent, CookieSettingsButton } from './components/CookieConsent'
@@ -236,6 +237,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </footer>
         <AgeGate />
         <CookieConsent />
+        <Analytics />
         <NavHistory />
         {samplePopup && (
           <SamplePopup

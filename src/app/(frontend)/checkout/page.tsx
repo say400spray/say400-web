@@ -7,6 +7,7 @@ import { quoteOrder } from '@/lib/checkout'
 import { getPayloadClient, hasShippingAddress, requireCustomer } from '@/lib/payload'
 import { pickSize, pickVariant, toVariantOption } from '@/lib/variants'
 import { placeOrderAction } from '../actions'
+import { TrackEvent } from '../components/Analytics'
 import { ActionForm } from '../components/Forms'
 import { privatePage } from '@/lib/seo'
 
@@ -78,6 +79,22 @@ export default async function CheckoutPage({
 
   return (
     <section className="container section narrow">
+      <TrackEvent
+        name="begin_checkout"
+        params={{
+          currency,
+          value: total,
+          items: [
+            {
+              item_id: product.slug,
+              item_name: product.name,
+              item_variant: option ?? undefined,
+              price: offerPrice ?? unitPrice,
+              quantity,
+            },
+          ],
+        }}
+      />
       <h1>Checkout</h1>
       <div className="card">
         <table className="order-table">
