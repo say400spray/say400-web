@@ -96,6 +96,7 @@ Because of the nature of our products, the fact that you buy from us could revea
 We only share your data with service providers that help us run the shop, under contracts that protect your data:
 
 - **Mollie B.V.** (Netherlands): payment processing
+- **Google Ireland Limited**: website statistics with Google Analytics, only if you accept analytics cookies (see our [Cookie Policy](/legal/cookies))
 - **[Email provider, e.g. Resend]**: sending order and marketing emails
 - **[Hosting provider]**: hosting the website and database
 - **[Courier(s), e.g. Royal Mail, DHL]**: delivering your order
@@ -151,13 +152,18 @@ These cookies are needed for the website to work. They cannot be switched off an
 
 Help us understand how visitors use the website so we can improve it. Only set if you accept them.
 
-[No analytics cookies are used at the moment. List them here, e.g. Google Analytics _ga, if added.]
+We use **Google Analytics 4**, provided by Google Ireland Limited. It tells us, in aggregate, which pages are visited, how people find the site (for example from a search or a social media post), which device and country they use, and whether they view a product, start checkout or place an order. Google Analytics does not store your full IP address, and we do not send it your name, email address or delivery address.
+
+- **_ga:** tells visits from the same browser apart, with a random ID. Duration: 2 years.
+- **_ga_KZD7H3VMTJ:** keeps track of the current visit for our Google Analytics property. Duration: 2 years.
+
+These cookies are only set after you accept analytics cookies. If you later switch analytics off in **Cookie settings**, we stop sending data and delete these cookies. Google may process the data in the United States under the safeguards described in our [Privacy Policy](/legal/privacy). You can read how Google uses the data at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
 
 ## Marketing cookies
 
 Used to measure and personalise advertising. Only set if you accept them.
 
-[No marketing cookies are used at the moment. List them here, e.g. Meta Pixel _fbp, if added.]
+We do not use marketing cookies at the moment. If we add any, we will list them here and ask for your consent first.
 
 ## Managing your choices
 
