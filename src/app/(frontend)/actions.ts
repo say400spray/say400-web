@@ -9,6 +9,7 @@ import { getCurrentCustomer, getPayloadClient, hasShippingAddress } from '@/lib/
 import { startPaymentForOrder } from '@/lib/payments'
 import { countryName, currencyFor, isSupportedCountry, normalizePostcode } from '@/lib/countries'
 import { quoteOrder } from '@/lib/checkout'
+import { captureAdTracking } from '@/lib/metaConversions'
 import { getSampleCampaign } from '@/lib/samples'
 import { safePath } from '@/lib/site'
 import { pickSize, pickVariant } from '@/lib/variants'
@@ -174,6 +175,7 @@ export async function placeOrderAction(_: FormState, form: FormData): Promise<Fo
         shippingFee: quote.shippingFee,
         total: quote.total,
         currency,
+        adTracking: await captureAdTracking([product.slug]),
         shippingAddress: {
           fullName: `${customer.firstName} ${customer.lastName}`,
           phone: customer.phone,

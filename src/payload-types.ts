@@ -226,6 +226,15 @@ export interface Order {
     shippedAt?: string | null;
   };
   notes?: string | null;
+  adTracking?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -838,6 +847,7 @@ export interface OrdersSelect<T extends boolean = true> {
         shippedAt?: T;
       };
   notes?: T;
+  adTracking?: T;
   updatedAt?: T;
   createdAt?: T;
 }

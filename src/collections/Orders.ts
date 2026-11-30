@@ -1,8 +1,9 @@
 import { randomBytes } from 'crypto'
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isAdminOrOwner } from '../access'
+import { isAdmin, isAdminField, isAdminOrOwner } from '../access'
 import { sendOrderConfirmationEmail, sendOrderShippedEmail } from '../lib/email'
+import { sendMetaPurchase } from '../lib/metaConversions'
 import { ORDER_STATUSES } from '../lib/orderStatus'
 
 function generateOrderNumber(): string {
@@ -181,6 +182,14 @@ export const Orders: CollectionConfig = {
       ],
     },
     { name: 'notes', label: 'Internal notes', type: 'textarea' },
+    {
+      // what the Meta Conversions API needs to report the sale, captured at checkout and only
+      // when the customer accepted marketing cookies (see lib/metaConversions)
+      name: 'adTracking',
+      type: 'json',
+      admin: { hidden: true },
+      access: { read: isAdminField, update: () => false },
+    },
   ],
   hooks: {
     beforeChange: [
@@ -211,6 +220,13 @@ export const Orders: CollectionConfig = {
           if (doc.status === 'shipped') await sendOrderShippedEmail(doc)
         } catch (err) {
           req.payload.logger.error({ err, msg: `Email for order ${doc.orderNumber} failed` })
+        }
+        if (doc.status === 'paid' && previousDoc?.status === 'pending_payment') {
+          try {
+            await sendMetaPurchase(doc)
+          } catch (err) {
+            req.payload.logger.error({ err, msg: `Meta purchase for ${doc.orderNumber} failed` })
+          }
         }
         return doc
       },
