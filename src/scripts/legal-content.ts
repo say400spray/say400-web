@@ -97,6 +97,7 @@ We only share your data with service providers that help us run the shop, under 
 
 - **Mollie B.V.** (Netherlands): payment processing
 - **Google Ireland Limited**: website statistics with Google Analytics, only if you accept analytics cookies (see our [Cookie Policy](/legal/cookies))
+- **Meta Platforms Ireland Limited**: measuring our Facebook and Instagram ads with the Meta Pixel, only if you accept marketing cookies (see our [Cookie Policy](/legal/cookies))
 - **[Email provider, e.g. Resend]**: sending order and marketing emails
 - **[Hosting provider]**: hosting the website and database
 - **[Courier(s), e.g. Royal Mail, DHL]**: delivering your order
@@ -163,7 +164,12 @@ These cookies are only set after you accept analytics cookies. If you later swit
 
 Used to measure and personalise advertising. Only set if you accept them.
 
-We do not use marketing cookies at the moment. If we add any, we will list them here and ask for your consent first.
+We use the **Meta Pixel**, provided by Meta Platforms Ireland Limited (Facebook and Instagram). It tells Meta when someone who saw our ads visits the site, views the product, starts checkout or places an order, so we can measure our ads and show them to people likely to be interested. We do not send Meta your name, email address or delivery address.
+
+- **_fbp:** recognises your browser for Meta ads, with a random ID. Duration: 90 days.
+- **_fbc:** stores the ad click ID when you arrive from a Facebook or Instagram ad. Duration: 90 days.
+
+These cookies are only set after you accept marketing cookies. If you later switch marketing off in **Cookie settings**, we stop sending data and delete these cookies. You can read how Meta uses the data at [facebook.com/privacy/policy](https://www.facebook.com/privacy/policy) and control the ads you see in your Facebook or Instagram ad settings.
 
 ## Managing your choices
 

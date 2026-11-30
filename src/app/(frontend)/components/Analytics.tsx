@@ -1,17 +1,28 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
-import { disableAnalytics, ensureGtag, track } from '@/lib/analytics'
+import { applyConsent, track, trackPageView } from '@/lib/analytics'
 import { CONSENT_EVENT, type Consent } from '@/lib/consent'
 
-/** Loads Google Analytics once the visitor allows it, and stops it if they change their mind. */
+/**
+ * Loads Google Analytics and the Meta Pixel once the visitor allows them, stops them if they
+ * change their mind, and tells the Pixel about every page shown.
+ */
 export function Analytics() {
+  const pathname = usePathname()
+
   useEffect(() => {
-    ensureGtag()
+    trackPageView()
+  }, [pathname])
+
+  useEffect(() => {
+    applyConsent()
     const onChange = (e: Event) => {
-      if ((e as CustomEvent<Consent>).detail?.analytics) ensureGtag()
-      else disableAnalytics()
+      applyConsent()
+      // the page the visitor is on when they accept marketing counts as seen
+      if ((e as CustomEvent<Consent>).detail?.marketing) trackPageView()
     }
     window.addEventListener(CONSENT_EVENT, onChange)
     return () => window.removeEventListener(CONSENT_EVENT, onChange)
@@ -20,8 +31,9 @@ export function Analytics() {
 }
 
 /**
- * Sends one GA4 event when the page shows. With `once`, the event is sent a single time per
- * browser tab (a purchase must not count twice when the thank-you page is reloaded).
+ * Sends one event (Google Analytics + its Meta counterpart) when the page shows. With `once`,
+ * the event is sent a single time per browser tab (a purchase must not count twice when the
+ * thank-you page is reloaded), and `once` also becomes Meta's event ID.
  */
 export function TrackEvent({
   name,
@@ -44,7 +56,7 @@ export function TrackEvent({
     try {
       if (seen && sessionStorage.getItem(seen)) return
     } catch {}
-    if (!track(event.name, event.params)) return
+    if (!track(event.name, event.params, event.once)) return
     try {
       if (seen) sessionStorage.setItem(seen, '1')
     } catch {}

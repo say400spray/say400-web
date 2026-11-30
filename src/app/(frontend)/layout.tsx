@@ -55,6 +55,8 @@ export function generateMetadata(): Metadata {
     title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
     description: DEFAULT_DESCRIPTION,
     applicationName: SITE_NAME,
+    // proves to Meta that the Say400 business portfolio owns this domain (Business settings → Domains)
+    other: { 'facebook-domain-verification': '6hxatybx9j6fxt8y8wmbl8v6yu7rvm' },
     robots: indexable()
       ? { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } }
       : { index: false, follow: false },

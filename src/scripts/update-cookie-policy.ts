@@ -1,7 +1,8 @@
 /**
- * Adds Google Analytics to the legal pages: the Cookie Policy gets the new text from
- * legal-content.ts, and the Privacy Policy gets Google in its "Who we share data with" list.
- * Pages already changed by hand in the admin are left alone (the script says so).
+ * Brings the tracking parts of the legal pages in line with legal-content.ts, without touching
+ * anything else on them (other text may have been edited in the admin):
+ * - Cookie Policy: the "Analytics cookies" and "Marketing cookies" sections
+ * - Privacy Policy: the Google and Meta lines in "Who we share data with"
  * Run with: pnpm payload run src/scripts/update-cookie-policy.ts
  */
 import config from '@payload-config'
@@ -10,60 +11,86 @@ import { getPayload } from 'payload'
 
 import { legalPages } from './legal-content'
 
-type Node = { type?: string; text?: string; children?: Node[]; [key: string]: unknown }
+type Node = { type?: string; tag?: string; text?: string; children?: Node[]; [key: string]: unknown }
 
 const text = (node: Node): string =>
   node.text ?? (node.children ?? []).map(text).join(node.type === 'root' ? '\n' : '')
 
 const payload = await getPayload({ config })
 const editorConfig = await editorConfigFactory.default({ config: payload.config })
-const lexical = (markdown: string) =>
-  convertMarkdownToLexical({ editorConfig, markdown: markdown.trim() }) as unknown as {
-    root: Node
-  }
+const blocks = (markdown: string) =>
+  (convertMarkdownToLexical({ editorConfig, markdown: markdown.trim() }) as unknown as { root: Node })
+    .root.children ?? []
+const source = (slug: string) => legalPages.find((p) => p.slug === slug)!.markdown
 const page = async (slug: string) =>
   (await payload.find({ collection: 'pages', where: { slug: { equals: slug } }, limit: 1 }))
     .docs[0]
 
-// Cookie Policy: still the seeded text with the placeholder, so it is replaced as a whole
-const cookies = await page('cookies')
-const cookieSource = legalPages.find((p) => p.slug === 'cookies')!
-if (!cookies) payload.logger.warn('No Cookie Policy page')
-else if (!text((cookies.content as { root: Node }).root).includes('[No analytics cookies')) {
-  payload.logger.warn('Cookie Policy was edited in the admin, update it there by hand')
-} else {
-  await payload.update({
-    collection: 'pages',
-    id: cookies.id,
-    data: { content: lexical(cookieSource.markdown) as never },
-  })
-  payload.logger.info('Cookie Policy updated')
+/** The blocks of one "## heading" section: from the heading up to the next heading. */
+function section(nodes: Node[], heading: string): [number, number] {
+  const start = nodes.findIndex((n) => n.type === 'heading' && text(n).trim() === heading)
+  if (start < 0) return [-1, -1]
+  const next = nodes.findIndex((n, i) => i > start && n.type === 'heading')
+  return [start, next < 0 ? nodes.length : next]
 }
 
-// Privacy Policy: only the Google line is added after Mollie, the rest stays as it is
+// Cookie Policy: replace the two tracking sections with the current text
+const cookies = await page('cookies')
+if (cookies) {
+  const root = (cookies.content as { root: Node }).root
+  const nodes = root.children ?? []
+  const fresh = blocks(source('cookies'))
+  let changed = false
+  for (const heading of ['Analytics cookies', 'Marketing cookies']) {
+    const [from, to] = section(nodes, heading)
+    const [newFrom, newTo] = section(fresh, heading)
+    if (from < 0 || newFrom < 0) {
+      payload.logger.warn(`Cookie Policy: no "${heading}" section, update it by hand`)
+      continue
+    }
+    const replacement = fresh.slice(newFrom, newTo)
+    if (JSON.stringify(nodes.slice(from, to).map(text)) === JSON.stringify(replacement.map(text)))
+      continue
+    nodes.splice(from, to - from, ...replacement)
+    changed = true
+  }
+  if (changed) {
+    await payload.update({ collection: 'pages', id: cookies.id, data: { content: { root } as never } })
+    payload.logger.info('Cookie Policy updated')
+  } else payload.logger.info('Cookie Policy already up to date')
+}
+
+// Privacy Policy: add the missing provider lines after Mollie in the sharing list
 const privacy = await page('privacy')
-const content = privacy?.content as { root: Node } | undefined
-const googleLine = legalPages
-  .find((p) => p.slug === 'privacy')!
-  .markdown.split('\n')
-  .find((l) => l.includes('Google Ireland'))!
-if (!privacy || !content) payload.logger.warn('No Privacy Policy page')
-else if (text(content.root).includes('Google Ireland')) {
-  payload.logger.info('Privacy Policy already mentions Google')
-} else {
-  const list = content.root.children?.find(
-    (n) => n.type === 'list' && text(n).includes('Mollie B.V.'),
-  )
+if (privacy) {
+  const root = (privacy.content as { root: Node }).root
+  const list = root.children?.find((n) => n.type === 'list' && text(n).includes('Mollie B.V.'))
   const items = list?.children
-  const at = items?.findIndex((li) => text(li).includes('Mollie B.V.')) ?? -1
-  const newItem = (lexical(googleLine).root.children?.[0]?.children ?? [])[0]
-  if (!items || at < 0 || !newItem) {
-    payload.logger.warn('Privacy Policy sharing list not found, add Google there by hand')
+  const lines = source('privacy')
+    .split('\n')
+    .filter((l) => l.includes('Google Ireland') || l.includes('Meta Platforms Ireland'))
+  let at = items?.findIndex((li) => text(li).includes('Mollie B.V.')) ?? -1
+  if (!items || at < 0) {
+    payload.logger.warn('Privacy Policy sharing list not found, add the providers by hand')
   } else {
-    items.splice(at + 1, 0, newItem)
-    items.forEach((li, i) => (li.value = i + 1))
-    await payload.update({ collection: 'pages', id: privacy.id, data: { content: content as never } })
-    payload.logger.info('Privacy Policy updated')
+    let added = 0
+    for (const line of lines) {
+      const name = line.match(/\*\*(.+?)\*\*/)![1]
+      const existing = items.findIndex((li) => text(li).includes(name))
+      if (existing >= 0) {
+        at = existing
+        continue
+      }
+      const item = blocks(line)[0]?.children?.[0]
+      if (!item) continue
+      items.splice(++at, 0, item)
+      added++
+    }
+    if (added) {
+      items.forEach((li, i) => (li.value = i + 1))
+      await payload.update({ collection: 'pages', id: privacy.id, data: { content: { root } as never } })
+      payload.logger.info(`Privacy Policy: ${added} provider(s) added`)
+    } else payload.logger.info('Privacy Policy already up to date')
   }
 }
 

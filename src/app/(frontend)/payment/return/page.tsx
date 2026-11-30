@@ -87,7 +87,9 @@ export default async function PaymentReturnPage({
             value: order.total,
             shipping: order.shippingFee,
             items: order.items.map((item) => ({
-              item_id: item.name,
+              // same id as on the product page (its slug), so Meta and Google can match them
+              item_id:
+                item.product && typeof item.product === 'object' ? item.product.slug : item.name,
               item_name: item.name,
               item_variant: item.variant ?? undefined,
               price: item.unitPrice,
