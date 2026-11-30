@@ -42,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(samples && samples.remaining > 0
       ? [{ url: absoluteUrl('/free-sample'), changeFrequency: 'daily' as const, priority: 0.7 }]
       : []),
+    { url: absoluteUrl('/legal'), lastModified: latest, changeFrequency: 'yearly', priority: 0.3 },
     ...pages.map((p) => ({
       url: absoluteUrl(`/legal/${p.slug}`),
       lastModified: p.updatedAt,
