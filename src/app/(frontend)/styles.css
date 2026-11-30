@@ -6028,3 +6028,37 @@ html.age-pending::after {
 .gallery-lightbox-close::after {
   rotate: -45deg;
 }
+
+/* ---------- footer: round social icons under the link groups ---------- */
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--gold-light);
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  border-color: var(--gold);
+  background: rgba(217, 180, 94, 0.1);
+  color: var(--gold);
+}

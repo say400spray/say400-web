@@ -1214,6 +1214,18 @@ export interface CompanyInfo {
   iossNumber?: string | null;
   email?: string | null;
   phone?: string | null;
+  /**
+   * Shown as icons in the footer. Leave a field empty to hide it.
+   */
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    /**
+     * With the country code
+     */
+    whatsapp?: string | null;
+    telegram?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1300,6 +1312,14 @@ export interface CompanyInfoSelect<T extends boolean = true> {
   iossNumber?: T;
   email?: T;
   phone?: T;
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        whatsapp?: T;
+        telegram?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

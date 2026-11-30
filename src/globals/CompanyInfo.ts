@@ -38,5 +38,47 @@ export const CompanyInfo: GlobalConfig = {
         { name: 'phone', type: 'text' },
       ],
     },
+    {
+      name: 'social',
+      label: 'Social media',
+      type: 'group',
+      admin: { description: 'Shown as icons in the footer. Leave a field empty to hide it.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'facebook',
+              label: 'Facebook page link',
+              type: 'text',
+              admin: { placeholder: 'https://www.facebook.com/...' },
+            },
+            {
+              name: 'instagram',
+              label: 'Instagram link',
+              type: 'text',
+              admin: { placeholder: 'https://www.instagram.com/...' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'whatsapp',
+              label: 'WhatsApp number',
+              type: 'text',
+              admin: { placeholder: '+44 7345 693319', description: 'With the country code' },
+            },
+            {
+              name: 'telegram',
+              label: 'Telegram link',
+              type: 'text',
+              admin: { placeholder: 'https://t.me/...' },
+            },
+          ],
+        },
+      ],
+    },
   ],
 }

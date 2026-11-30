@@ -19,6 +19,7 @@ import { CookieConsent, CookieSettingsButton } from './components/CookieConsent'
 import { SamplePopup } from './components/SamplePopup'
 import { OfferPopup } from './components/OfferPopup'
 import { Reveal } from './components/Reveal'
+import { SocialLinks } from './components/SocialLinks'
 import { Spotlight } from './components/Spotlight'
 import './styles.css'
 
@@ -225,6 +226,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <CookieSettingsButton />
               </nav>
             </div>
+            <SocialLinks social={company.social} />
             <p className="footer-small">
               For adults 18+ only. © {company.legalName || 'Say400'}
               {company.companyNumber && ` · Company no. ${company.companyNumber}`}
