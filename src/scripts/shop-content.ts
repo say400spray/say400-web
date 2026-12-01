@@ -78,7 +78,7 @@ export const faqItems = [
   {
     question: 'How long does delivery take?',
     answer:
-      'Delivery is free to the UK and Europe, already included in the price. We ship from the UK. Delivery usually takes [1–3] working days in the UK and [3–8] working days to EU countries. You receive a tracking number by email as soon as your order ships.',
+      'Delivery is free to the UK and Europe, already included in the price. We ship from the UK. Orders placed by 3 pm (UK time) on a working day leave the same day. Delivery usually takes 1–3 working days in the UK (Royal Mail) and 3–8 working days to EU countries (DHL). You receive a tracking number by email as soon as your order ships.',
   },
   {
     question: 'Do you deliver to my country?',

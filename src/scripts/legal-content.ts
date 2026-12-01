@@ -53,7 +53,7 @@ We are responsible for loss or damage you suffer that is a foreseeable result of
 
 ## 10. Complaints
 
-If you are unhappy with your order, please contact us using the details below. We aim to reply within [3] working days.
+If you are unhappy with your order, please contact us using the details below. We aim to reply within 3 working days.
 
 ## 11. Governing law
 
@@ -98,9 +98,9 @@ We only share your data with service providers that help us run the shop, under 
 - **Mollie B.V.** (Netherlands): payment processing
 - **Google Ireland Limited**: website statistics with Google Analytics, only if you accept analytics cookies (see our [Cookie Policy](/legal/cookies))
 - **Meta Platforms Ireland Limited**: measuring our Facebook and Instagram ads with the Meta Pixel, only if you accept marketing cookies (see our [Cookie Policy](/legal/cookies))
-- **[Email provider, e.g. Resend]**: sending order and marketing emails
-- **[Hosting provider]**: hosting the website and database
-- **[Courier(s), e.g. Royal Mail, DHL]**: delivering your order
+- **Resend, Inc.**: sending order and marketing emails
+- **Vercel Inc. and Neon Inc.**: hosting the website and database
+- **Royal Mail (UK) and DHL (EU)**: delivering your order
 - **Customs authorities**: for orders shipped to the EU, the information required on customs declarations
 - **[Accountant]**: bookkeeping and tax
 
@@ -113,7 +113,7 @@ We are based in the United Kingdom. Transfers between the UK and the EU are cove
 ## How long we keep data
 
 - Order and invoice data: 6 years after the end of the financial year, as required by UK tax law.
-- Account data: until you delete your account, then removed within [30] days except where we must keep order records.
+- Account data: until you delete your account, then removed within 30 days except where we must keep order records.
 - Marketing consent: until you unsubscribe.
 
 ## Your rights
@@ -195,9 +195,9 @@ Tell us within the 14 days by emailing us at the address below with your name, o
 
 Send the goods back within 14 days of telling us, to:
 
-[RETURNS ADDRESS]
+Raitis Line Limited (Say400 returns), 92 Wilton Road, Flat 12, London SW1V 1DW, United Kingdom
 
-You pay the cost of returning the goods [unless they are faulty or not as described].
+You pay the cost of returning the goods unless they are faulty or not as described.
 
 ## Refunds
 
@@ -205,11 +205,11 @@ We refund the price you paid, including the standard delivery cost, within 14 da
 
 ## Faulty or wrong products
 
-If a product arrives damaged, faulty or is not what you ordered, contact us within [30] days. We will replace it or refund you in full, including return costs. This is in addition to your statutory rights.
+If a product arrives damaged, faulty or is not what you ordered, contact us within 30 days. We will replace it or refund you in full, including return costs. This is in addition to your statutory rights.
 
 ## Model cancellation form
 
-To: [Company name, address and email]
+To: Raitis Line Limited, 92 Wilton Road, Flat 12, London SW1V 1DW, United Kingdom, support@say400.com
 
 I hereby give notice that I cancel my contract for the sale of the following goods:
 
@@ -235,8 +235,8 @@ Every order is sent in plain packaging with no product names or branding on the 
 
 ## Delivery times and costs
 
-- **United Kingdom:** dispatched within [1–2] working days, delivered in [1–3] working days.
-- **European Union:** dispatched within [1–2] working days, delivered in [3–8] working days.
+- **United Kingdom:** dispatched the same working day for orders placed by 3 pm (UK time), otherwise the next working day, delivered by Royal Mail with tracking, usually in 1–3 working days.
+- **European Union:** dispatched the same working day for orders placed by 3 pm (UK time), otherwise the next working day, delivered by DHL with tracking, usually in 3–8 working days.
 
 Shipping costs are shown at checkout before you pay.
 
