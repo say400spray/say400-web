@@ -87,7 +87,7 @@ export const faqItems = [
   {
     question: 'Will I pay customs or VAT on EU orders?',
     answer:
-      'Because we ship from the UK, EU orders pass through customs. Full details are in our Shipping Policy. [Update this answer once the IOSS decision is made.]',
+      'Because we ship from the UK, EU orders pass through customs, and import VAT or customs charges may apply on delivery, depending on your country. Full details are in our Shipping Policy.',
   },
   {
     question: 'Can I return my order?',

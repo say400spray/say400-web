@@ -31,7 +31,7 @@ Your order is an offer to buy. After payment you receive an order confirmation b
 
 ## 5. Prices and payment
 
-Prices are shown in pounds sterling (GBP) for delivery to the United Kingdom and in euros (EUR) for delivery to the European Union. [Prices include VAT at the applicable rate.] Shipping costs are shown at checkout before you pay.
+Prices are shown in pounds sterling (GBP) for delivery to the United Kingdom and in euros (EUR) for delivery to the European Union. Shipping costs are shown at checkout before you pay.
 
 Payments are processed securely by Mollie B.V. We never see or store your full card details.
 
@@ -102,7 +102,6 @@ We only share your data with service providers that help us run the shop, under 
 - **Vercel Inc. and Neon Inc.**: hosting the website and database
 - **Royal Mail (UK) and DHL (EU)**: delivering your order
 - **Customs authorities**: for orders shipped to the EU, the information required on customs declarations
-- **[Accountant]**: bookkeeping and tax
 
 We never sell your personal data.
 
@@ -121,10 +120,6 @@ We are based in the United Kingdom. Transfers between the UK and the EU are cove
 You have the right to access your data, correct it, have it erased, restrict or object to its use, receive it in a portable format and withdraw consent at any time. To exercise a right, email us at the address below. You can unsubscribe from marketing emails via the link in every email or in your account.
 
 You can complain to the UK Information Commissioner's Office (ico.org.uk) or, if you live in the EU, to the data protection authority of your country. Please contact us first so we can try to help.
-
-## EU representative
-
-[Name and address of our representative in the EU under Article 27 GDPR.]
 
 ## Age
 
@@ -246,9 +241,7 @@ Delivery times are estimates and can be longer during holidays or because of cus
 
 Because we ship from the UK, orders to the EU are imports and pass through customs.
 
-[OPTION A, if registered for IOSS: Our EU prices include EU VAT, which we collect at checkout under the Import One-Stop Shop (IOSS). You will not pay import VAT or customs charges on delivery for orders up to €150.]
-
-[OPTION B, if not registered for IOSS: Import VAT and any customs charges are payable by you to the courier on delivery. The amount depends on your country.]
+Import VAT and customs charges may apply on delivery, depending on your country.
 
 ## Problems with delivery
 
