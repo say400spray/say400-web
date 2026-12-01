@@ -100,7 +100,7 @@ We only share your data with service providers that help us run the shop, under 
 - **Meta Platforms Ireland Limited**: measuring our Facebook and Instagram ads with the Meta Pixel, only if you accept marketing cookies (see our [Cookie Policy](/legal/cookies))
 - **Resend, Inc.**: sending order and marketing emails
 - **Vercel Inc. and Neon Inc.**: hosting the website and database
-- **Royal Mail (UK) and DHL (EU)**: delivering your order
+- **Royal Mail (UK), DPD and DHL (EU)**: delivering your order
 - **Customs authorities**: for orders shipped to the EU, the information required on customs declarations
 
 We never sell your personal data.
@@ -231,7 +231,7 @@ Every order is sent in plain packaging with no product names or branding on the 
 ## Delivery times and costs
 
 - **United Kingdom:** dispatched the same working day for orders placed by 3 pm (UK time), otherwise the next working day, delivered by Royal Mail with tracking, usually in 1–3 working days.
-- **European Union:** dispatched the same working day for orders placed by 3 pm (UK time), otherwise the next working day, delivered by DHL with tracking, usually in 3–8 working days.
+- **European Union:** dispatched the same working day for orders placed by 3 pm (UK time), otherwise the next working day, delivered by DPD or DHL with tracking, usually in 3–8 working days.
 
 Shipping costs are shown at checkout before you pay.
 

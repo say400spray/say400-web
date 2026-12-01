@@ -20,7 +20,7 @@ export const REPLACEMENTS: [RegExp | string, string][] = [
   ],
   [
     /dispatched within \[1–2\] working days, delivered in \[3–8\] working days\./,
-    `${DISPATCH}, delivered by DHL with tracking, usually in 3–8 working days.`,
+    `${DISPATCH}, delivered by DPD or DHL with tracking, usually in 3–8 working days.`,
   ],
   // Returns & Cancellation
   ['[RETURNS ADDRESS]', `Raitis Line Limited (Say400 returns), ${ONE_LINE_ADDRESS}`],
@@ -32,11 +32,11 @@ export const REPLACEMENTS: [RegExp | string, string][] = [
   // Privacy Policy: providers that are known already
   ['[Email provider, e.g. Resend]', 'Resend, Inc.'],
   ['[Hosting provider]', 'Vercel Inc. and Neon Inc.'],
-  ['[Courier(s), e.g. Royal Mail, DHL]', 'Royal Mail (UK) and DHL (EU)'],
+  ['[Courier(s), e.g. Royal Mail, DHL]', 'Royal Mail (UK), DPD and DHL (EU)'],
   // FAQ
   [
     'Delivery usually takes [1–3] working days in the UK and [3–8] working days to EU countries.',
-    'Orders placed by 3 pm (UK time) on a working day leave the same day. Delivery usually takes 1–3 working days in the UK (Royal Mail) and 3–8 working days to EU countries (DHL).',
+    'Orders placed by 3 pm (UK time) on a working day leave the same day. Delivery usually takes 1–3 working days in the UK (Royal Mail) and 3–8 working days to EU countries (DPD or DHL).',
   ],
 ]
 
