@@ -6,7 +6,8 @@ export function StatusBadge({ status }: { status: Order['status'] }) {
   return <span className={`badge badge-${status}`}>{orderStatusLabel(status)}</span>
 }
 
-export function OrderSummary({ order }: { order: Order }) {
+/** `hideStatus`: right after paying by link, "awaiting payment" would only worry the customer. */
+export function OrderSummary({ order, hideStatus }: { order: Order; hideStatus?: boolean }) {
   const money = (amount: number) => formatMoney(amount, order.currency)
   return (
     <div className="order-summary">
@@ -15,7 +16,7 @@ export function OrderSummary({ order }: { order: Order }) {
           <p className="muted">Order</p>
           <p className="order-number">{order.orderNumber}</p>
         </div>
-        <StatusBadge status={order.status} />
+        {!hideStatus && <StatusBadge status={order.status} />}
       </div>
 
       <table className="order-table">

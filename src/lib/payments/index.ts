@@ -4,6 +4,7 @@ import type { Payload } from 'payload'
 import type { Order } from '../../payload-types'
 import { isPublicSiteUrl, siteUrl } from '../site'
 import { mollieProvider } from './mollie'
+import { isLinkOrder } from './stripeLink'
 import type { PaymentProvider } from './types'
 
 export const paymentProvider: PaymentProvider = mollieProvider
@@ -34,7 +35,10 @@ export async function startPaymentForOrder(payload: Payload, order: Order): Prom
   // a retry: close the previous attempt so the customer cannot pay twice
   if (order.payment?.paymentId) {
     await paymentProvider.cancelPayment(order.payment.paymentId).catch((err) => {
-      payload.logger.warn({ err, msg: `Could not cancel previous payment ${order.payment?.paymentId}` })
+      payload.logger.warn({
+        err,
+        msg: `Could not cancel previous payment ${order.payment?.paymentId}`,
+      })
     })
   }
 
@@ -67,7 +71,8 @@ export async function startPaymentForOrder(payload: Payload, order: Order): Prom
 function attemptIds(order: Order): string[] {
   const ids = (order.payment?.attemptIds ?? '').split(',').filter(Boolean)
   // orders created before attempts were tracked only know their current payment
-  if (order.payment?.paymentId && !ids.includes(order.payment.paymentId)) ids.push(order.payment.paymentId)
+  if (order.payment?.paymentId && !ids.includes(order.payment.paymentId))
+    ids.push(order.payment.paymentId)
   return ids
 }
 
@@ -76,6 +81,8 @@ function attemptIds(order: Order): string[] {
  * an earlier attempt (e.g. in another tab) after starting a new one.
  */
 export async function syncOrderPayments(payload: Payload, order: Order): Promise<Order> {
+  // paid through a Stripe link: the site cannot ask Stripe, staff mark it paid in the admin
+  if (isLinkOrder(order)) return order
   let current = order
   for (const id of attemptIds(order)) {
     current = (await syncPayment(payload, id)) ?? current
@@ -115,7 +122,12 @@ export async function syncPayment(payload: Payload, paymentId: string): Promise<
         return payload.update({
           collection: 'orders',
           id: order.id,
-          data: { notes: addNote(order, `Payment ${paymentId} amount ${info.amount} does not match the order total. Check manually.`) },
+          data: {
+            notes: addNote(
+              order,
+              `Payment ${paymentId} amount ${info.amount} does not match the order total. Check manually.`,
+            ),
+          },
         })
       }
       return payload.update({
@@ -142,8 +154,14 @@ export async function syncPayment(payload: Payload, paymentId: string): Promise<
       const note = `Duplicate payment ${info.paymentId} refunded automatically.`
       if (order.notes?.includes(note)) return order
       await paymentProvider.refundPayment(info, `Duplicate payment for order ${order.orderNumber}`)
-      payload.logger.warn(`Refunded duplicate payment ${info.paymentId} for order ${order.orderNumber}`)
-      return payload.update({ collection: 'orders', id: order.id, data: { notes: addNote(order, note) } })
+      payload.logger.warn(
+        `Refunded duplicate payment ${info.paymentId} for order ${order.orderNumber}`,
+      )
+      return payload.update({
+        collection: 'orders',
+        id: order.id,
+        data: { notes: addNote(order, note) },
+      })
     }
     return order
   }
@@ -184,6 +202,8 @@ export async function cancelUnpaidOrders(payload: Payload): Promise<number> {
 
   let cancelled = 0
   for (let order of docs) {
+    // never cancel a Stripe link order on its own: it may be paid and simply not marked yet
+    if (isLinkOrder(order)) continue
     order = await syncOrderPayments(payload, order)
     if (order.status !== 'pending_payment') continue
     // the bank is still processing: money may still arrive, so leave it for the next run
@@ -196,7 +216,10 @@ export async function cancelUnpaidOrders(payload: Payload): Promise<number> {
       id: order.id,
       data: {
         status: 'cancelled',
-        notes: addNote(order, `Cancelled automatically: not paid within ${UNPAID_ORDER_TTL_HOURS} hours.`),
+        notes: addNote(
+          order,
+          `Cancelled automatically: not paid within ${UNPAID_ORDER_TTL_HOURS} hours.`,
+        ),
       },
     })
     cancelled++

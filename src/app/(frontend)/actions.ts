@@ -2,17 +2,27 @@
 
 import config from '@payload-config'
 import { login, logout } from '@payloadcms/next/auth'
+import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { ValidationError } from 'payload'
 
 import { getCurrentCustomer, getPayloadClient, hasShippingAddress } from '@/lib/payload'
 import { startPaymentForOrder } from '@/lib/payments'
+import {
+  isLinkOrder,
+  LAST_LINK_ORDER_COOKIE,
+  paymentLinkFor,
+  paysByLink,
+  STRIPE_LINK,
+} from '@/lib/payments/stripeLink'
 import { countryName, currencyFor, isSupportedCountry, normalizePostcode } from '@/lib/countries'
 import { quoteOrder } from '@/lib/checkout'
 import { captureAdTracking } from '@/lib/metaConversions'
 import { getSampleCampaign } from '@/lib/samples'
 import { safePath } from '@/lib/site'
 import { pickSize, pickVariant } from '@/lib/variants'
+
+import type { Order } from '@/payload-types'
 
 export type FormState = { error?: string; success?: string }
 
@@ -152,16 +162,25 @@ export async function placeOrderAction(_: FormState, form: FormData): Promise<Fo
     }
 
     const s = customer.shipping!
-    const currency = currencyFor(s.country)
+    // a Stripe link has one fixed price in GBP: one unit, no offer (Stripe converts the currency)
+    const byLink = paysByLink(variant)
+    const currency = byLink ? 'GBP' : currencyFor(s.country)
     const quote = await quoteOrder(payload, {
       product,
       variant,
       size,
-      quantity,
+      quantity: byLink ? 1 : quantity,
       currency,
       customer,
+      ignoreOffer: byLink,
     })
     if (!quote) return { error: 'This product is not available in your country yet.' }
+    if (byLink && Math.abs(quote.total - quote.unitPrice) > 0.001) {
+      payload.logger.error(
+        `Stripe link price differs from order total for ${slug} ${variant?.name}`,
+      )
+      return { error: 'We could not start the payment. Please contact us.' }
+    }
 
     const order = await payload.create({
       collection: 'orders',
@@ -186,14 +205,41 @@ export async function placeOrderAction(_: FormState, form: FormData): Promise<Fo
           postcode: s.postcode!,
           country: s.country!,
         },
+        ...(byLink
+          ? {
+              payment: {
+                provider: STRIPE_LINK,
+                paymentId: variant!.paymentLink!,
+                providerStatus: 'open',
+              },
+            }
+          : {}),
       },
     })
-    checkoutUrl = await startPaymentForOrder(payload, order)
+    checkoutUrl = byLink
+      ? await linkCheckout(order, variant!.paymentLink!)
+      : await startPaymentForOrder(payload, order)
   } catch (err) {
     payload.logger.error({ err, msg: 'Checkout failed' })
     return { error: 'We could not start the payment. Please try again in a moment.' }
   }
   redirect(checkoutUrl)
+}
+
+/**
+ * The Stripe link for an order, remembering the order in a cookie so the thank-you page that
+ * Stripe sends the customer back to knows which order was paid.
+ */
+async function linkCheckout(order: Order, link: string): Promise<string> {
+  const jar = await cookies()
+  jar.set(LAST_LINK_ORDER_COOKIE, `${order.orderNumber}.${order.accessToken}`, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 2,
+  })
+  return paymentLinkFor(link, order)
 }
 
 /** Starts a new payment attempt for an order that is still awaiting payment. */
@@ -218,7 +264,9 @@ export async function payOrderAction(_: FormState, form: FormData): Promise<Form
     if (!order || order.status !== 'pending_payment') {
       return { error: 'This order can no longer be paid.' }
     }
-    checkoutUrl = await startPaymentForOrder(payload, order)
+    checkoutUrl = isLinkOrder(order)
+      ? await linkCheckout(order, order.payment!.paymentId!)
+      : await startPaymentForOrder(payload, order)
   } catch (err) {
     payload.logger.error({ err, msg: 'Retry payment failed' })
     return { error: 'We could not start the payment. Please try again in a moment.' }

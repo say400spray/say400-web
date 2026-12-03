@@ -339,6 +339,10 @@ export interface Product {
          */
         showBoxSides?: boolean | null;
         /**
+         * When set, customers pay this colour through this Stripe link (one per order, price in GBP, no first-order discount). The order waits as "Awaiting payment": set it to Paid once Stripe confirms the payment. Leave empty to use the normal payment.
+         */
+        paymentLink?: string | null;
+        /**
          * Short name shown on the collection card
          */
         level?: string | null;
@@ -950,6 +954,7 @@ export interface ProductsSelect<T extends boolean = true> {
         photo?: T;
         gallery?: T;
         showBoxSides?: T;
+        paymentLink?: T;
         level?: T;
         description?: T;
         active?: T;

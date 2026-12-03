@@ -5,6 +5,7 @@ import { addressLines, currencyFor } from '@/lib/countries'
 import { formatMoney } from '@/lib/orderStatus'
 import { quoteOrder } from '@/lib/checkout'
 import { getPayloadClient, hasShippingAddress, requireCustomer } from '@/lib/payload'
+import { paysByLink } from '@/lib/payments/stripeLink'
 import { pickSize, pickVariant, toVariantOption } from '@/lib/variants'
 import { placeOrderAction } from '../actions'
 import { TrackEvent } from '../components/Analytics'
@@ -59,8 +60,19 @@ export default async function CheckoutPage({
   const box = variant && toVariantOption(variant).front
 
   const s = customer.shipping!
-  const currency = currencyFor(s.country)
-  const quote = await quoteOrder(payload, { product, variant, size, quantity, currency, customer })
+  // paid through a fixed-price Stripe link: one unit in GBP, no offer (same rule as the order)
+  const byLink = paysByLink(variant)
+  const currency = byLink ? 'GBP' : currencyFor(s.country)
+  const units = byLink ? 1 : quantity
+  const quote = await quoteOrder(payload, {
+    product,
+    variant,
+    size,
+    quantity: units,
+    currency,
+    customer,
+    ignoreOffer: byLink,
+  })
   const money = (amount: number) => formatMoney(amount, currency)
 
   if (!quote) {
@@ -90,7 +102,7 @@ export default async function CheckoutPage({
               item_name: product.name,
               item_variant: option ?? undefined,
               price: offerPrice ?? unitPrice,
-              quantity,
+              quantity: units,
             },
           ],
         }}
@@ -107,11 +119,11 @@ export default async function CheckoutPage({
                     <img alt="" className="checkout-thumb" src={box.url} />
                   )}
                   <span>
-                    {product.name} × {quantity}
+                    {product.name} × {units}
                     {option && <span className="checkout-variant">{option}</span>}
                     {offerPrice != null && (
                       <span className="checkout-offer">
-                        {offer!.badge}: {quantity > 1 ? '1 × ' : ''}
+                        {offer!.badge}: {units > 1 ? '1 × ' : ''}
                         <s>{money(unitPrice)}</s> {money(offerPrice)}
                       </span>
                     )}
@@ -154,6 +166,16 @@ export default async function CheckoutPage({
         <p>
           <Link href={`/account?next=${encodeURIComponent(here)}`}>Change address</Link>
         </p>
+        {byLink && quantity > 1 && (
+          <p className="alert alert-info">
+            For now each order is for one bottle. Place another order for more.
+          </p>
+        )}
+        {byLink && s.country !== 'GB' && (
+          <p className="muted small">
+            The price is in pounds; your card is charged the equivalent in your currency.
+          </p>
+        )}
         {currency === 'EUR' && (
           <p className="muted small">
             Ships from the United Kingdom. See our{' '}
@@ -170,7 +192,7 @@ export default async function CheckoutPage({
           <input name="product" type="hidden" value={product.slug} />
           {variant && <input name="variant" type="hidden" value={variant.id} />}
           {size?.id && <input name="size" type="hidden" value={size.id} />}
-          <input name="qty" type="hidden" value={quantity} />
+          <input name="qty" type="hidden" value={units} />
           <p className="muted small legal-note">
             By placing your order you agree to our{' '}
             <Link href="/legal/terms">Terms &amp; Conditions</Link> and confirm you have read our{' '}
@@ -179,7 +201,7 @@ export default async function CheckoutPage({
           </p>
         </ActionForm>
         <p className="muted small">
-          You will be redirected to Mollie to complete the payment securely.
+          You will be redirected to {byLink ? 'Stripe' : 'Mollie'} to complete the payment securely.
         </p>
       </div>
     </section>

@@ -22,6 +22,8 @@ export type VariantOption = {
   showBoxSides: boolean
   front: Picture | null
   back: Picture | null
+  /** paid through a fixed Stripe link: one per order */
+  singleUnit: boolean
 }
 
 /**
@@ -69,6 +71,7 @@ export const toVariantOption = (variant: ProductVariant & { id: string }): Varia
   showBoxSides: variant.showBoxSides !== false,
   front: picture(variant.front),
   back: picture(variant.back),
+  singleUnit: Boolean(variant.paymentLink),
 })
 
 export const variantOptions = (product: Pick<Product, 'variants'>) =>

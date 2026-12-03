@@ -23,6 +23,7 @@ export async function quoteOrder(
     quantity,
     currency,
     customer,
+    ignoreOffer = false,
   }: {
     product: Product
     variant: ProductVariant | null
@@ -30,6 +31,8 @@ export async function quoteOrder(
     quantity: number
     currency: Currency
     customer: Customer
+    /** paying through a fixed-price Stripe link: no first-order offer can apply */
+    ignoreOffer?: boolean
   },
 ) {
   const unitPrice = priceFor(product, currency, variant, size)
@@ -43,7 +46,7 @@ export async function quoteOrder(
     variant: option || undefined,
   }
 
-  const offer = await offerFor(payload, customer)
+  const offer = ignoreOffer ? null : await offerFor(payload, customer)
   // size offer: one unit at the first size's price, on its own line so the saving stays visible
   const offerPrice = offer?.kind === 'size' ? firstOrderPriceFor(product, currency, size) : null
   const items =

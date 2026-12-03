@@ -144,6 +144,20 @@ export const Products: CollectionConfig = {
           },
         },
         {
+          name: 'paymentLink',
+          label: 'Stripe payment link',
+          type: 'text',
+          admin: {
+            placeholder: 'https://buy.stripe.com/...',
+            description:
+              'When set, customers pay this colour through this Stripe link (one per order, price in GBP, no first-order discount). The order waits as "Awaiting payment": set it to Paid once Stripe confirms the payment. Leave empty to use the normal payment.',
+          },
+          validate: (value: unknown) =>
+            !value || /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(String(value))
+              ? true
+              : 'Paste the full Stripe link, e.g. https://buy.stripe.com/abc123',
+        },
+        {
           type: 'row',
           fields: [
             {
