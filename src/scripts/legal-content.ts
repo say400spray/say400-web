@@ -73,7 +73,7 @@ This policy explains how we collect and use your personal data when you visit ou
 
 ## Data we collect
 
-- **Account data:** name, email address, password (stored encrypted), phone number.
+- **Account data:** name, email address, password (stored encrypted), phone number. If you sign in with Google, Google shares only your name and email address with us; we never see your Google password.
 - **Delivery data:** postal address and country.
 - **Order data:** products bought, amounts, order history and status.
 - **Payment data:** payment status and a payment reference from our payment provider. We do not receive or store your card details.

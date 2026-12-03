@@ -6062,3 +6062,48 @@ html.age-pending::after {
   background: rgba(217, 180, 94, 0.1);
   color: var(--gold);
 }
+
+/* "Continue with Google" above the email forms (login, register) */
+.google-signin {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.btn-google {
+  width: 100%;
+  gap: 12px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 0.95rem;
+  color: #1f1f1f;
+  background: #fff;
+  border-color: #fff;
+}
+
+.btn-google:hover {
+  box-shadow: 0 12px 30px -14px rgba(255, 255, 255, 0.45);
+}
+
+.google-signin .legal-note {
+  margin: 0;
+}
+
+.google-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 4px;
+  color: var(--muted, rgba(255, 255, 255, 0.55));
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.google-divider::before,
+.google-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}

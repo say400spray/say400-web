@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isAdmin, isAdminField, isAdminOrSelf } from '../access'
 import { isSupportedCountry, normalizePostcode } from '../lib/countries'
+import { googleSessionStrategy } from '../lib/googleAuth'
 
 /** Shop customers. They log in on the website, never in the admin panel. */
 export const Customers: CollectionConfig = {
@@ -13,6 +14,8 @@ export const Customers: CollectionConfig = {
   },
   auth: {
     tokenExpiration: 60 * 60 * 24 * 30, // 30 days
+    // "Continue with Google" keeps customers logged in with its own signed cookie (lib/googleAuth)
+    strategies: [googleSessionStrategy],
   },
   access: {
     create: anyone,

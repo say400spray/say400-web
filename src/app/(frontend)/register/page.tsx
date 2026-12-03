@@ -6,6 +6,7 @@ import { getCurrentCustomer, getPayloadClient } from '@/lib/payload'
 import { safePath } from '@/lib/site'
 import { registerAction } from '../actions'
 import { ActionForm } from '../components/Forms'
+import { GoogleButton } from '../components/GoogleButton'
 import { PasswordInput } from '../components/PasswordInput'
 import { PrefillEmail } from '../components/PrefillEmail'
 import { privatePage } from '@/lib/seo'
@@ -32,6 +33,7 @@ export default async function RegisterPage({
           {offer.badge}. Applied automatically at checkout.
         </p>
       )}
+      <GoogleButton next={next} signUp />
       {/* email left in the welcome pop-up */}
       <PrefillEmail />
       <ActionForm action={registerAction} submitLabel="Create account">

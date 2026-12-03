@@ -18,6 +18,7 @@ import {
 import { countryName, currencyFor, isSupportedCountry, normalizePostcode } from '@/lib/countries'
 import { quoteOrder } from '@/lib/checkout'
 import { captureAdTracking } from '@/lib/metaConversions'
+import { GOOGLE_SESSION_COOKIE } from '@/lib/googleAuth'
 import { getSampleCampaign } from '@/lib/samples'
 import { safePath } from '@/lib/site'
 import { pickSize, pickVariant } from '@/lib/variants'
@@ -88,6 +89,7 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
 
 export async function logoutAction() {
   await logout({ config })
+  ;(await cookies()).delete(GOOGLE_SESSION_COOKIE)
   redirect('/')
 }
 
