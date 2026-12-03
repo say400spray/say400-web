@@ -24,7 +24,7 @@ const failed = (reason: string) =>
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams
   const jar = await cookies()
-  let saved: { state?: string; verifier?: string; next?: string } = {}
+  let saved: { state?: string; verifier?: string; next?: string; mode?: string } = {}
   try {
     saved = JSON.parse(jar.get(GOOGLE_STATE_COOKIE)?.value ?? '{}')
   } catch {}
@@ -52,6 +52,10 @@ export async function GET(request: Request) {
     })
     if (docs[0]) {
       customerId = docs[0].id
+    } else if (saved.mode !== 'signup') {
+      // from the Log in page: no account yet, so send them to Join instead of creating one
+      const next = saved.next ? `&next=${encodeURIComponent(saved.next)}` : ''
+      return NextResponse.redirect(`${siteUrl()}/register?google=noaccount${next}`)
     } else {
       const [first, ...rest] = (profile.name ?? '').split(' ')
       const customer = await payload.create({

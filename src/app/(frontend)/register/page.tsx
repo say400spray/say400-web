@@ -16,9 +16,9 @@ export const metadata = privatePage('Create an account')
 export default async function RegisterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>
+  searchParams: Promise<{ next?: string; google?: string }>
 }) {
-  const { next = '' } = await searchParams
+  const { next = '', google } = await searchParams
   if (await getCurrentCustomer()) redirect(safePath(next, '/account'))
   const offer = await getFirstOrderOffer(await getPayloadClient())
 
@@ -31,6 +31,12 @@ export default async function RegisterPage({
             −{offer.percent}%
           </span>
           {offer.badge}. Applied automatically at checkout.
+        </p>
+      )}
+      {google === 'noaccount' && (
+        <p className="alert alert-info">
+          There is no Say400 account with this Google email yet. Create one below, in one click with
+          Google.
         </p>
       )}
       <GoogleButton next={next} signUp />

@@ -5,15 +5,20 @@ import { safePath, siteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-/** GET /api/auth/google?next=/checkout… → Google's account chooser. */
+/**
+ * GET /api/auth/google?mode=login|signup&next=/checkout… → Google's account chooser.
+ * From the Log in page (mode=login) only existing customers get in; Join (mode=signup) creates.
+ */
 export function GET(request: Request) {
-  const next = safePath(new URL(request.url).searchParams.get('next') ?? '', '')
+  const params = new URL(request.url).searchParams
+  const next = safePath(params.get('next') ?? '', '')
+  const mode = params.get('mode') === 'signup' ? 'signup' : 'login'
   if (!googleSignInEnabled()) return NextResponse.redirect(`${siteUrl()}/login`)
 
   const { state, verifier, url } = startGoogleSignIn()
   const response = NextResponse.redirect(url)
   // remembered for the way back: proves the answer is for this browser, and where to go after
-  response.cookies.set(GOOGLE_STATE_COOKIE, JSON.stringify({ state, verifier, next }), {
+  response.cookies.set(GOOGLE_STATE_COOKIE, JSON.stringify({ state, verifier, next, mode }), {
     httpOnly: true,
     secure: siteUrl().startsWith('https://'),
     sameSite: 'lax',

@@ -31,7 +31,7 @@ export default async function LoginPage({
               : 'Google sign-in did not work. Please try again or log in with your email.'}
         </p>
       )}
-      <GoogleButton next={next} signUp />
+      <GoogleButton next={next} />
       <ActionForm action={loginAction} submitLabel="Log in">
         <input name="next" type="hidden" value={next} />
         <label>

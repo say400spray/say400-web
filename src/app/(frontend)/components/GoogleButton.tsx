@@ -2,10 +2,15 @@ import Link from 'next/link'
 
 import { googleSignInEnabled } from '@/lib/googleAuth'
 
-/** "Continue with Google", then a divider before the email form. Hidden until Google is set up. */
+/**
+ * "Continue with Google", then a divider before the email form. Hidden until Google is set up.
+ * On Log in (no `signUp`) it only logs in existing customers; on Join it creates the account.
+ */
 export function GoogleButton({ next, signUp }: { next?: string; signUp?: boolean }) {
   if (!googleSignInEnabled()) return null
-  const href = `/api/auth/google${next ? `?next=${encodeURIComponent(next)}` : ''}`
+  const params = new URLSearchParams({ mode: signUp ? 'signup' : 'login' })
+  if (next) params.set('next', next)
+  const href = `/api/auth/google?${params}`
 
   return (
     <div className="google-signin">
@@ -29,11 +34,11 @@ export function GoogleButton({ next, signUp }: { next?: string; signUp?: boolean
             fill="#1976D2"
           />
         </svg>
-        Continue with Google
+        {signUp ? 'Sign up with Google' : 'Log in with Google'}
       </a>
       {signUp && (
         <p className="muted small legal-note">
-          By continuing with Google you confirm you are 18 or older and agree to our{' '}
+          By signing up with Google you confirm you are 18 or older and agree to our{' '}
           <Link href="/legal/terms">Terms &amp; Conditions</Link>. We only receive your name and
           email address (<Link href="/legal/privacy">Privacy Policy</Link>).
         </p>
