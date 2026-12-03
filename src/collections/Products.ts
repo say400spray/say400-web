@@ -135,7 +135,7 @@ export const Products: CollectionConfig = {
         },
         {
           name: 'showBoxSides',
-          label: 'Show the box front and back in the gallery',
+          label: 'Show the box front in the gallery',
           type: 'checkbox',
           defaultValue: true,
           admin: {

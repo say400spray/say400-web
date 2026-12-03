@@ -80,17 +80,16 @@ export function ProductGallery({
   const swiped = useRef(false)
   const zoomDialog = useRef<HTMLDialogElement>(null)
   const active = state?.active
+  // the box back stays out of the gallery: three photos per colour (decided 3 Dec 2026)
   const front = active?.showBoxSides ? active.front : null
-  const back = active?.showBoxSides ? active.back : null
-  if (!state || !active || !(active.photo || active.gallery.length || front || back))
+  if (!state || !active || !(active.photo || active.gallery.length || front))
     return <>{children}</>
 
-  // slide 0 is the photo, or the drawn bottle in its place; then the scenes, then the box sides
+  // slide 0 is the photo, or the drawn bottle in its place; then the scenes, then the box front
   const slides = [
     { picture: active.photo, name: 'Bottle and box', kind: 'shot' },
     ...active.gallery.map((picture, i) => ({ picture, name: `Photo ${i + 2}`, kind: 'scene' })),
     ...(front ? [{ picture: front, name: 'Box, front', kind: 'box' }] : []),
-    ...(back ? [{ picture: back, name: 'Box, back', kind: 'box' }] : []),
   ]
   const count = slides.length
   const index = Math.min(state.slide, count - 1)
