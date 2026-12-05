@@ -62,6 +62,15 @@ export default async function RegisterPage({
           Password
           <PasswordInput autoComplete="new-password" minLength={8} name="password" required />
         </label>
+        <label>
+          Confirm password
+          <PasswordInput
+            autoComplete="new-password"
+            minLength={8}
+            name="passwordConfirm"
+            required
+          />
+        </label>
         <label className="checkbox">
           <input name="adult" required type="checkbox" />
           <span>I confirm I am 18 years of age or older.</span>

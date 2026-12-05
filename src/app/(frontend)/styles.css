@@ -1081,14 +1081,30 @@ select option {
   color: var(--text);
 }
 
-/* keep Chrome autofill on brand instead of yellow/white */
+/* keep autofill on brand instead of yellow/white/light blue: Chrome, and Safari and Chrome on
+   iOS, which ignore the plain rule unless it wins with !important and covers the background */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--text);
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:autofill {
+  -webkit-text-fill-color: var(--text) !important;
   caret-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset;
-  transition: background-color 9999s ease-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--bg) inset !important;
+  background-color: transparent !important;
+  background-clip: content-box !important;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+input:-webkit-autofill:focus,
+input:autofill:focus {
+  -webkit-box-shadow:
+    0 0 0 1000px var(--bg) inset,
+    0 1px 0 0 var(--gold-light) !important;
+  box-shadow:
+    0 0 0 1000px var(--bg) inset,
+    0 1px 0 0 var(--gold-light) !important;
 }
 
 label.checkbox {
@@ -6164,5 +6180,74 @@ html.age-pending::after {
   }
   .feature-copy > .text-link:not(.back-link) {
     order: 13;
+  }
+}
+
+/* Swipe rows (colours, experts, videos): a finger moves them sideways only. Without
+   overflow-y they could also scroll a few pixels up and down (shadows, hover lifts), and dragging
+   a card picked up the link or image on iOS instead of scrolling. */
+.carousel-track,
+.video-rail {
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+/* the colour cards only scroll sideways below 1100px; on wide screens they are a plain grid */
+@media (max-width: 1100px) {
+  .variant-grid {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+}
+
+.carousel-track a,
+.carousel-track img,
+.video-rail a,
+.video-rail img,
+.variant-grid a,
+.variant-grid img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Phones: fingers need bigger targets than a mouse, without changing how things look. */
+@media (max-width: 860px) {
+  .nav-link {
+    display: inline-block;
+    padding: 12px 4px;
+  }
+
+  .footer-link {
+    display: inline-block;
+    padding: 9px 0;
+  }
+
+  .back-link {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .gallery-dots button {
+    height: 36px;
+  }
+
+  /* cookie banner: the three choices stay on one line each, not squeezed into two */
+  .cookie-actions .btn {
+    white-space: nowrap;
+    padding-inline: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  /* account, my orders: number and date on the left, price and status wrap below if needed */
+  .order-list a {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .order-list strong {
+    white-space: nowrap;
   }
 }

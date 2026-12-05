@@ -156,7 +156,7 @@ export default async function AccountPage({
           <h2>My orders</h2>
           {orders.length === 0 ? (
             <p className="muted">
-              No orders yet. <Link href="/#products">Browse products</Link>
+              No orders yet. <Link href="/#product">Browse products</Link>
             </p>
           ) : (
             <ul className="order-list">

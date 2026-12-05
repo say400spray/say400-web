@@ -48,6 +48,9 @@ export async function registerAction(_: FormState, form: FormData): Promise<Form
 
   if (!email || !firstName || !lastName) return { error: 'Please fill in all fields.' }
   if (password.length < 8) return { error: 'Password must be at least 8 characters.' }
+  if (password !== str(form, 'passwordConfirm')) {
+    return { error: 'The two passwords do not match. Please type them again.' }
+  }
   if (form.get('adult') !== 'on') return { error: 'You must be 18 or older to register.' }
 
   const payload = await getPayloadClient()
