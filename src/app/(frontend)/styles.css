@@ -51,10 +51,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* nothing may widen the page: carousels, hero rings and glows stay inside the screen */
+html {
+  overflow-x: clip;
+}
+
 body {
   /* the page colour lives on <html> only, so the fixed ambient light layer shows through */
   background: transparent;
   overflow-x: hidden;
+  /* clip, unlike hidden, also stops sideways swiping on phones (iOS ignores hidden on body) */
+  overflow-x: clip;
 }
 
 a {
@@ -6106,4 +6113,56 @@ html.age-pending::after {
   flex: 1;
   height: 1px;
   background: var(--border-strong);
+}
+
+/* Phones: colours right under the product photo. Title, colours, price and Buy now come first;
+   the description and highlights move below the buy button (same content, shorter scroll). */
+@media (max-width: 860px) {
+  .feature-copy > * {
+    order: 20;
+  }
+  .feature-copy > .back-link {
+    order: 0;
+  }
+  .feature-copy > .eyebrow {
+    order: 1;
+  }
+  .feature-copy > .feature-title {
+    order: 2;
+    margin-bottom: 12px;
+  }
+  .feature-copy > .rating-line {
+    order: 3;
+  }
+  .feature-copy > .feature-options {
+    order: 4;
+  }
+  .feature-copy > .price-pair {
+    order: 5;
+  }
+  .feature-copy > .delivery-note {
+    order: 6;
+  }
+  .feature-copy > .offer-note {
+    order: 7;
+  }
+  .feature-copy > .buy {
+    order: 8;
+  }
+  .feature-copy > .payment-methods {
+    order: 9;
+  }
+  .feature-copy > .feature-lead {
+    order: 10;
+    margin: 28px 0 16px;
+  }
+  .feature-copy > .highlights {
+    order: 11;
+  }
+  .feature-copy > .feature-points {
+    order: 12;
+  }
+  .feature-copy > .text-link:not(.back-link) {
+    order: 13;
+  }
 }
